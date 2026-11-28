@@ -1,0 +1,40 @@
+name: iOS build
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['ios/**', 'scripts/**', 'tests/**', '.github/workflows/ios.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch pinned source when using a minimal build repository
+        run: python3 scripts/fetch_upstream.py
+      - name: Test resource importer
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Test save and HTTP contracts
+        run: |
+          mkdir -p build
+          swiftc -swift-version 5 ios/Sources/SaveStore.swift ios/Sources/HTTPFileResponse.swift tests/NativeTests.swift -o build/native-tests
+          build/native-tests
+          node --test tests/bridge.test.cjs
+      - name: Prepare complete resources
+        run: python3 scripts/prepare_game.py --download
+      - name: Build simulator
+        run: bash scripts/build_ios.sh --simulator
+      - name: Build unsigned device IPA
+        run: bash scripts/build_ios.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LivingWithSister-unsigned-ipa
+          path: build/LivingWithSister-unsigned.ipa
+          if-no-files-found: error
