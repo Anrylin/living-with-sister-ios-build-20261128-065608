@@ -1,0 +1,32 @@
+{
+  "status": "macOS simulator and iOS device builds passed; unsigned IPA generated",
+  "ipa": "LivingWithSister-unsigned.ipa",
+  "bytes": 247525740,
+  "archive_entries": 4951,
+  "bundle_identifier": "org.local.livingwithsister",
+  "version": "0.1.0",
+  "minimum_ios": "15.0",
+  "architecture": "arm64",
+  "platform": "iPhoneOS",
+  "code_signature_load_command": false,
+  "ogg_audio_files": 599,
+  "resources": {
+    "upstream_commit": "8750d1042056f1750aeccdffc2865019dfec0b46",
+    "checkout_commit": "835392000db1a5138ddc4d8ad409eeef3e4b0746",
+    "apk_sha256": "3d8162ad8820a832bb4ac4a18e7d6c6aa7585aab3d2f936f5a6e71ebf9466c9e",
+    "variant": "monochrome",
+    "resource_files": 4921
+  },
+  "build_url": "https://github.com/Anrylin/living-with-sister-ios-build-20261128-065608/actions/runs/46119002781",
+  "head_sha": "835392000db1a5138ddc4d8ad409eeef3e4b0746",
+  "tests": {
+    "python_resource_tests": 6,
+    "javascript_bridge_tests": 5,
+    "native_save_http_assertions": 35
+  },
+  "not_run": [
+    "iOS gameplay/audio/touch checks",
+    "IPA signing"
+  ],
+  "sha256": "9377b981b88d22c82637d79e7dc58e2251122a3e8c2e556f4ea3aa4fe0cbd4a3"
+}

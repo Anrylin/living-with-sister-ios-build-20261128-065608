@@ -1,8 +1,10 @@
 # 妹相随 · iOS 移植工程
 
-这是基于上游 `Archi` 分支的 RPG Maker MV 移植工程，默认使用黑白贴图，面向 iPhone / iPad，最低 iOS 15。原始汉化说明保留在 `README.md`。
+这是基于上游 `Archi` 分支的 RPG Maker MV 移植工程，默认使用黑白贴图，面向 iPhone / iPad，最低 iOS 15。下载与安装入口见本仓库 `README.md`；原始汉化说明见上游仓库。
 
-当前已完成平台适配源码与完整资源准备，并通过下文列出的 Linux 检查。**尚未使用 Xcode 编译，尚未完成模拟器或真机验证，目前没有 IPA。** 此工程应先作为移植测试版验证。
+平台适配源码、完整资源、自动测试，以及 macOS 下的模拟器和真机 Release 编译均已通过。已生成 **未签名 IPA**，安装前需要重新签名。尚未完成 iOS 上的实际游玩、音频与触控验证，应作为移植测试版使用。
+
+本次成功构建：https://github.com/Anrylin/living-with-sister-ios-build-20261128-065608/actions/runs/46119002781
 
 ## 在 Mac 上构建
 
@@ -16,9 +18,10 @@ open ios/LivingWithSister.xcodeproj
 
 选择 `LivingWithSister` scheme 和模拟器，点击 Run。连接真机时，在 Signing & Capabilities 选择自己的 Team，并将 Bundle Identifier 改为自己的唯一标识，再运行。
 
-如果只复制了源码或从 Git 检出，需要先在仓库根目录导入资源：
+从本仓库检出后，先获取固定上游源码，再导入资源：
 
 ```sh
+python3 scripts/fetch_upstream.py
 python3 scripts/prepare_game.py --download
 ```
 
@@ -45,7 +48,7 @@ bash scripts/build_ios.sh
 
 未签名产物位于 `build/LivingWithSister-unsigned.ipa`。它需要通过自有证书或侧载工具重新签名后才能安装。通过 Xcode 的 Product → Archive 可走自己的签名导出流程。
 
-`.github/workflows/ios.yml` 提供 GitHub Actions 的 macOS 构建流程。在自己的 GitHub 仓库启用 Actions 后，可手动运行 `iOS build`，下载 `LivingWithSister-unsigned-ipa` artifact。本次尚未执行该远程流程。
+`.github/workflows/ios.yml` 提供 GitHub Actions 的 macOS 构建流程。在自己的 GitHub 仓库启用 Actions 后，可手动运行 `iOS build`，下载 `LivingWithSister-unsigned-ipa` artifact。本次已执行并通过该流程。
 
 ## 已实现的适配
 
@@ -75,9 +78,9 @@ build/native-tests
 python3 scripts/prepare_game.py --check
 ```
 
-已在 Linux 验证：资源导入与字体转换、真实上游存档插件和桥接协议、重启后读取、备份恢复、旧 WebStorage 迁移、写入失败传播、原生文件读写与 HTTP 范围处理。Swift 源码通过语法解析；这不替代 Apple SDK 下的类型检查或链接。
+已在 Linux 验证：资源导入与字体转换、真实上游存档插件和桥接协议、重启后读取、备份恢复、旧 WebStorage 迁移、写入失败传播、原生文件读写与 HTTP 范围处理。Swift 源码已在 macOS runner 中使用 Apple SDK 完成模拟器和真机编译及链接。
 
-Mac 验收需要确认：Xcode 的模拟器与真机构建、启动标题和实际游玩、中文字体、Ogg 音效与背景音乐、双指返回和虚拟按钮、存读档及强制退出后重开、切后台和锁屏后的音频恢复。自动流程会构建模拟器与真机包，但不能替代这些交互测试。
+iOS 交互验收仍需要确认：启动标题和实际游玩、中文字体、Ogg 音效与背景音乐、双指返回和虚拟按钮、存读档及强制退出后重开、切后台和锁屏后的音频恢复。自动流程会构建模拟器与真机包，但不能替代这些交互测试。
 
 ## 来源
 
